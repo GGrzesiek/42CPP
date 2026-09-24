@@ -1,0 +1,58 @@
+#include <iostream>
+#include <fstream>
+#include <string>
+
+static std::string replaceAll(std::string content, std::string s1, std::string s2) {
+	std::string result;
+	size_t start;
+	size_t found;
+
+	start = 0;
+	found = content.find(s1, start);
+	while (found != std::string::npos) {
+		result += content.substr(start, found - start);
+		result += s2;
+		start = found + s1.length();
+		found = content.find(s1, start);
+	}
+	result += content.substr(start);
+	return result;
+}
+
+int main(int argc, char **argv) {
+	std::string filename;
+	std::string content;
+	char c;
+
+	if (argc != 4) {
+		std::cerr << "Usage: " << argv[0] << " <filename> <s1> <s2>" << std::endl;
+		return 1;
+	}
+	filename = argv[1];
+	if (std::string(argv[2]).empty()) {
+		std::cerr << "Error: s1 must not be empty" << std::endl;
+		return 1;
+	}
+
+	std::ifstream infile(filename.c_str());
+	if (!infile.is_open()) {
+		std::cerr << "Error: cannot open " << filename << std::endl;
+		return 1;
+	}
+	while (infile.get(c))
+		content += c;
+	if (infile.bad()) {
+		std::cerr << "Error: cannot read " << filename << std::endl;
+		return 1;
+	}
+	infile.close();
+
+	std::ofstream outfile((filename + ".replace").c_str());
+	if (!outfile.is_open()) {
+		std::cerr << "Error: cannot create " << filename << ".replace" << std::endl;
+		return 1;
+	}
+	outfile << replaceAll(content, argv[2], argv[3]);
+	outfile.close();
+	return 0;
+}
