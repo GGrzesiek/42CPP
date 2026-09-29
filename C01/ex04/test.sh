@@ -52,6 +52,8 @@ printf 'x' > "$DIR/noread.txt"; chmod 000 "$DIR/noread.txt"
 mkdir "$DIR/ro"; printf 'x' > "$DIR/ro/f.txt"; chmod 555 "$DIR/ro"
 ./replace "$DIR/ro/f.txt" "x" "y" >/dev/null 2>&1;    check "cannot create output -> exit 1" "1" "$?"
 chmod 755 "$DIR/ro"
+printf 'abc' > "$DIR/full.txt"; ln -s /dev/full "$DIR/full.txt.replace"
+./replace "$DIR/full.txt" "a" "b" >/dev/null 2>&1;    check "write error (disk full) -> exit 1" "1" "$?"
 
 rm -rf "$DIR"
 echo

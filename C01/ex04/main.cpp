@@ -54,5 +54,9 @@ int main(int argc, char **argv) {
 	}
 	outfile << replaceAll(content, argv[2], argv[3]);
 	outfile.close();
+	if (outfile.fail()) {
+		std::cerr << "Error: cannot write " << filename << ".replace" << std::endl;
+		return 1;
+	}
 	return 0;
 }
