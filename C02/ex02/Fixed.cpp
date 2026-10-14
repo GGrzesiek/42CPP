@@ -92,11 +92,21 @@ Fixed Fixed::operator-(const Fixed &other) const {
 }
 
 Fixed Fixed::operator*(const Fixed &other) const {
-	return Fixed(toFloat() * other.toFloat());
+	Fixed result;
+	long product;
+
+	product = (long)_value * other._value;
+	result.setRawBits(product / (1 << _fractionalBits));
+	return result;
 }
 
 Fixed Fixed::operator/(const Fixed &other) const {
-	return Fixed(toFloat() / other.toFloat());
+	Fixed result;
+	long scaled;
+
+	scaled = (long)_value * (1 << _fractionalBits);
+	result.setRawBits(scaled / other._value);
+	return result;
 }
 
 // ---------------------------------------------------------- increment / decrement
