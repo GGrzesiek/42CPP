@@ -48,5 +48,9 @@ void ScavTrap::guardGate() {
 		std::cout << "ScavTrap " << _name << " can't guard the gate: no hit points left!" << std::endl;
 		return;
 	}
+	if (_energyPoints == 0) {
+		std::cout << "ScavTrap " << _name << " can't guard the gate: no energy points left!" << std::endl;
+		return;
+	}
 	std::cout << "ScavTrap " << _name << " is now in Gate keeper mode" << std::endl;
 }

@@ -34,5 +34,9 @@ void FragTrap::highFivesGuys(void) {
 		std::cout << "FragTrap " << _name << " can't high five: no hit points left!" << std::endl;
 		return;
 	}
+	if (_energyPoints == 0) {
+		std::cout << "FragTrap " << _name << " can't high five: no energy points left!" << std::endl;
+		return;
+	}
 	std::cout << "FragTrap " << _name << " asks: high five, guys?" << std::endl;
 }
