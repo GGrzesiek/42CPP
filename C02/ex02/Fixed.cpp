@@ -1,8 +1,6 @@
 #include "Fixed.hpp"
 #include <cmath>
 
-// ---------------------------------------------------------- canonical form
-
 Fixed::Fixed() : _value(0) {
 	std::cout << "Default constructor called" << std::endl;
 }
@@ -31,8 +29,6 @@ Fixed::~Fixed() {
 	std::cout << "Destructor called" << std::endl;
 }
 
-// ---------------------------------------------------------- raw / conversions
-
 int Fixed::getRawBits(void) const {
 	return _value;
 }
@@ -48,8 +44,6 @@ float Fixed::toFloat(void) const {
 int Fixed::toInt(void) const {
 	return _value / (1 << _fractionalBits);
 }
-
-// ---------------------------------------------------------- comparison
 
 bool Fixed::operator>(const Fixed &other) const {
 	return _value > other._value;
@@ -74,8 +68,6 @@ bool Fixed::operator==(const Fixed &other) const {
 bool Fixed::operator!=(const Fixed &other) const {
 	return _value != other._value;
 }
-
-// ---------------------------------------------------------- arithmetic
 
 Fixed Fixed::operator+(const Fixed &other) const {
 	Fixed result;
@@ -109,8 +101,6 @@ Fixed Fixed::operator/(const Fixed &other) const {
 	return result;
 }
 
-// ---------------------------------------------------------- increment / decrement
-
 Fixed &Fixed::operator++() {
 	_value++;
 	return *this;
@@ -135,8 +125,6 @@ Fixed Fixed::operator--(int) {
 	return old;
 }
 
-// ---------------------------------------------------------- min / max
-
 Fixed &Fixed::min(Fixed &a, Fixed &b) {
 	if (a < b)
 		return a;
@@ -160,8 +148,6 @@ const Fixed &Fixed::max(const Fixed &a, const Fixed &b) {
 		return a;
 	return b;
 }
-
-// ---------------------------------------------------------- output
 
 std::ostream &operator<<(std::ostream &out, const Fixed &fixed) {
 	out << fixed.toFloat();

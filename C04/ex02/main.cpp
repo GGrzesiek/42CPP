@@ -4,10 +4,6 @@
 #include <iostream>
 
 int main() {
-	// Animal is abstract now: both lines below would not compile.
-	// Animal animal;
-	// const Animal *meta = new Animal();
-
 	std::cout << "===== subject test (everything works as before) =====" << std::endl;
 	{
 		const Animal *j = new Dog();
