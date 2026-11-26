@@ -22,7 +22,7 @@ static std::string replaceAll(std::string content, std::string s1, std::string s
 int main(int argc, char **argv) {
 	std::string filename;
 	std::string content;
-	char c;
+	std::string line;
 
 	if (argc != 4) {
 		std::cerr << "Usage: " << argv[0] << " <filename> <s1> <s2>" << std::endl;
@@ -39,8 +39,11 @@ int main(int argc, char **argv) {
 		std::cerr << "Error: cannot open " << filename << std::endl;
 		return 1;
 	}
-	while (infile.get(c))
-		content += c;
+	while (std::getline(infile, line)) {
+		content += line;
+		if (!infile.eof())
+			content += "\n";
+	}
 	if (infile.bad()) {
 		std::cerr << "Error: cannot read " << filename << std::endl;
 		return 1;

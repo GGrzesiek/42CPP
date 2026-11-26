@@ -28,7 +28,7 @@ check "every occurrence"            "b b b"               "$(run 'a a a' 'a' 'b'
 check "s2 longer than s1"           "xyyxyy"              "$(run 'xyxy' 'y' 'yy')"
 check "s2 contains s1 (no loop)"    "aaaa"                "$(run 'aa' 'a' 'aa')"
 check "empty s2 deletes s1"         "hllo"                "$(run 'hello' 'e' '')"
-check "multi-char s1"               "I love C++, C++!"    "$(run 'I love C, C!' 'C' 'C++')"
+check "multi-char s1"               "I like tea, tea!"    "$(run 'I like coffee, coffee!' 'coffee' 'tea')"
 check "no match leaves file as is"  "nothing here"        "$(run 'nothing here' 'zzz' 'y')"
 check "overlapping: aaa / aa"       "ba"                  "$(run 'aaa' 'aa' 'b')"
 check "s1 across lines"             "one two"             "$(run 'one\ntwo' $'\n' ' ')"
