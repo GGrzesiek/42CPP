@@ -25,13 +25,14 @@ int main(void) {
 
 		std::cout << "x = " << x << ", y = " << y << ", z = " << z << std::endl;
 
-		std::cout << "--- comparison (1 = true) ---" << std::endl;
-		std::cout << "x > y:  " << (x > y) << std::endl;
-		std::cout << "x < y:  " << (x < y) << std::endl;
-		std::cout << "x >= x: " << (x >= x) << std::endl;
-		std::cout << "y <= x: " << (y <= x) << std::endl;
-		std::cout << "x == x: " << (x == x) << std::endl;
-		std::cout << "x != y: " << (x != y) << std::endl;
+		std::cout << std::boolalpha;
+		std::cout << "--- comparison ---" << std::endl;
+		std::cout << "x > y:  " << (x > y) << "   y > x:  " << (y > x) << std::endl;
+		std::cout << "x < y:  " << (x < y) << "  y < x:  " << (y < x) << std::endl;
+		std::cout << "x >= x: " << (x >= x) << "   y >= x: " << (y >= x) << std::endl;
+		std::cout << "y <= x: " << (y <= x) << "   x <= y: " << (x <= y) << std::endl;
+		std::cout << "x == x: " << (x == x) << "   x == y: " << (x == y) << std::endl;
+		std::cout << "x != y: " << (x != y) << "   x != x: " << (x != x) << std::endl;
 
 		std::cout << "--- arithmetic ---" << std::endl;
 		Fixed sum = x + y;
@@ -60,6 +61,8 @@ int main(void) {
 		std::cout << "max(cx, cy) = " << Fixed::max(cx, cy) << " (const)" << std::endl;
 		Fixed::min(x, y) = Fixed(7);
 		std::cout << "after min(x, y) = 7, y = " << y << std::endl;
+		Fixed::max(x, y) = Fixed(20);
+		std::cout << "after max(x, y) = 20, x = " << x << std::endl;
 	}
 	return 0;
 }
