@@ -54,11 +54,19 @@ int main() {
 	std::cout << "===== copy and assignment =====" << std::endl;
 	{
 		FragTrap original("Original");
+
+		original.takeDamage(30);
 		FragTrap copy(original);
 		FragTrap assigned;
 
 		assigned = original;
-		copy.attack("the copy's target");
+		std::cout << "--- copy and assigned both start with the original's 70 HP ---" << std::endl;
+		std::cout << "copy:     ";
+		copy.takeDamage(10);
+		std::cout << "assigned: ";
+		assigned.takeDamage(20);
+		std::cout << "original: ";
+		original.takeDamage(1);
 		assigned.highFivesGuys();
 	}
 

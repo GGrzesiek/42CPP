@@ -45,12 +45,20 @@ int main() {
 	std::cout << "===== copy and assignment =====" << std::endl;
 	{
 		ScavTrap original("Original");
+
+		original.takeDamage(30);
 		ScavTrap copy(original);
 		ScavTrap assigned;
 
 		assigned = original;
+		std::cout << "--- copy and assigned both start with the original's 70 HP ---" << std::endl;
+		std::cout << "copy:     ";
+		copy.takeDamage(10);
+		std::cout << "assigned: ";
+		assigned.takeDamage(20);
+		std::cout << "original: ";
+		original.takeDamage(1);
 		copy.attack("the copy's target");
-		assigned.attack("the assigned target");
 	}
 
 	std::cout << "===== deleting through a ClapTrap pointer =====" << std::endl;
