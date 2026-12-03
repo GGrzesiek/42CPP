@@ -3,7 +3,6 @@
 
 int main(void) {
 	{
-		std::cout << "===== subject test =====" << std::endl;
 		Fixed a;
 		Fixed const b(Fixed(5.05f) * Fixed(2));
 
