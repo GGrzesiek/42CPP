@@ -57,6 +57,20 @@ int main() {
 		std::cout << "same brain? " << (original.getBrain() == copy.getBrain() ? "yes (SHALLOW!)" : "no (deep copy)") << std::endl;
 	}
 
+	std::cout << "===== deep copy (assignment operator) still works =====" << std::endl;
+	{
+		Cat a;
+		Cat b;
+
+		a.getBrain()->setIdea(42, "sleep on the keyboard");
+		b = a;
+		a.getBrain()->setIdea(42, "knock the glass off the table");
+
+		std::cout << "a idea 42: " << a.getBrain()->getIdea(42) << std::endl;
+		std::cout << "b idea 42: " << b.getBrain()->getIdea(42) << std::endl;
+		std::cout << "same brain? " << (a.getBrain() == b.getBrain() ? "yes (SHALLOW!)" : "no (deep copy)") << std::endl;
+	}
+
 	std::cout << "===== references to the abstract base are fine =====" << std::endl;
 	{
 		Cat cat;
