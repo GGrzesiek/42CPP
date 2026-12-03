@@ -24,6 +24,15 @@ int main(int argc, char **argv) {
 	std::string content;
 	std::string line;
 
+	// std::cout << replaceAll("hello world", "world", "there") << std::endl;	// hello there
+	// std::cout << replaceAll("a a a", "a", "b") << std::endl;			// b b b
+	// std::cout << replaceAll("xyxy", "y", "yy") << std::endl;			// xyyxyy
+	// std::cout << replaceAll("aa", "a", "aa") << std::endl;			// aaaa
+	// std::cout << replaceAll("hello", "e", "") << std::endl;			// hllo
+	// std::cout << replaceAll("aaa", "aa", "b") << std::endl;			// ba
+	// std::cout << replaceAll("abmidab", "ab", "X") << std::endl;		// XmidX
+	// std::cout << replaceAll("nothing here", "zzz", "y") << std::endl;	// nothing here
+
 	if (argc != 4) {
 		std::cerr << "Usage: " << argv[0] << " <filename> <s1> <s2>" << std::endl;
 		return 1;
